@@ -1,0 +1,23 @@
+// Sample Soong Blueprint configuration for CI validation lab
+
+java_library {
+    name: "lab-core-java",
+    srcs: [
+        "src/main/java/com/ust/lab/DemoApplication.java",
+    ],
+    deps: [
+        "spring-boot-starter-web",
+    ],
+}
+
+cc_binary {
+    name: "lab-native-agent",
+    srcs: [
+        "native/agent_main.cpp",
+        "native/health_probe.cpp",
+    ],
+    deps: [
+        "liblog",
+        "libcutils",
+    ],
+}
